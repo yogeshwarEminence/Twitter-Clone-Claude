@@ -1,0 +1,22 @@
+FROM node:20-alpine AS build
+WORKDIR /app
+ARG REACT_APP_API_URL
+ARG REACT_APP_BRANCH=main
+ARG REACT_APP_THEME_COLOR=#1D9BF0
+ARG REACT_APP_THEME_COLOR_DARK=#1a8cd8
+ARG REACT_APP_APP_NAME="Twitter Clone"
+ENV REACT_APP_API_URL=$REACT_APP_API_URL
+ENV REACT_APP_BRANCH=$REACT_APP_BRANCH
+ENV REACT_APP_THEME_COLOR=$REACT_APP_THEME_COLOR
+ENV REACT_APP_THEME_COLOR_DARK=$REACT_APP_THEME_COLOR_DARK
+ENV REACT_APP_APP_NAME=$REACT_APP_APP_NAME
+COPY package.json ./
+RUN npm install
+COPY . .
+RUN npm run build
+
+FROM nginx:alpine
+COPY --from=build /app/build /usr/share/nginx/html
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"]
