@@ -2,6 +2,8 @@
 
 A full-stack Twitter-style app: **React** frontend, **Spring Boot** backend, **PostgreSQL** (MySQL-compatible) database, JWT auth, and a seeded dataset of 100 users + posts + 1 admin account.
 
+> You are viewing the **`dev`** branch — red theme, "DEV BRANCH" labels, runs on ports 3001/8081. Same features as `main`, which uses a blue theme on ports 3000/8080.
+
 Two git branches — `main` and `dev` — ship the **same features** but with different visual identity, so you can tell them apart at a glance:
 
 | | `main` | `dev` |
